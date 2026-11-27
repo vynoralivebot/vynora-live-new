@@ -168,6 +168,9 @@ async function boot(){
       username:u.username||'',
       country:'IN'
     });
+    // FIX: share this request with retryStartupData() so /api/start is not sent twice.
+    window.__startPromise=startPromise;
+    startPromise.catch(()=>{if(window.__startPromise===startPromise)window.__startPromise=null});
 
     // IMPORTANT: never keep the user behind a long loading screen.
     // Open the complete app shell almost immediately; account data continues in background.
@@ -215,7 +218,11 @@ async function retryStartupData(){
     const u=tg?.initDataUnsafe?.user||{};
     const id=Number(u.id||0);
     if(!id) return;
-    const [cfg,start]=await Promise.all([api('/api/config',{timeoutMs:3000}),jsonApi('/api/start',{user_id:id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')||'User',username:u.username||'',country:'IN'})]);
+    // FIX: reuse the in-flight /api/start from boot() instead of sending a second one.
+    const startReq=window.__startPromise||jsonApi('/api/start',{user_id:id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')||'User',username:u.username||'',country:'IN'});
+    window.__startPromise=startReq;
+    startReq.catch(()=>{if(window.__startPromise===startReq)window.__startPromise=null});
+    const [cfg,start]=await Promise.all([api('/api/config',{timeoutMs:3000}),startReq]);
     config=cfg; me=start.user;
     $('upiId').textContent=config.upi_id||'vynoralive@slc';
     $('upiName').textContent=config.upi_name||'Rajnish Kumar';
@@ -261,7 +268,14 @@ function renderHome(){
   if(me?.is_admin){$('adminHome').classList.remove('hidden');$('adminHome').innerHTML='<b>👑 VYNORA LIVE — VERIFIED SUPER ADMIN</b><p class="small muted">Admin dashboard Profile में उपलब्ध है.</p><button class="btn" onclick="go(\'profile\');renderAdmin()">Open Admin</button>'}
 }
 
-async function loadHosts(){
+let __hostsPromise=null;
+// FIX: share one in-flight /api/hosts request between boot, tab switch and Refresh.
+function loadHosts(){
+  if(__hostsPromise)return __hostsPromise;
+  __hostsPromise=_loadHostsImpl().finally(()=>{__hostsPromise=null});
+  return __hostsPromise;
+}
+async function _loadHostsImpl(){
   try{
     // Hosts are never allowed to block the main screen for minutes.
     hosts=await api('/api/hosts',{timeoutMs:5000});
@@ -302,7 +316,7 @@ function openBooking(hostId){
   openModal(`<div class="between"><h2 style="margin:0">📅 Book Slot</h2><button class="pill" onclick="closeModal()">✕</button></div><div class="host" style="margin:14px 0">${photo(h.photo_url,h.name)}<div><b>${esc(h.name)}</b><br><span class="small muted">🟢 ONLINE · India</span></div></div><div class="field"><label>Duration</label><div class="grid3">${plans.map((p,i)=>`<button class="duration ${i===0?'sel':''}" data-min="${p.minutes}" data-token="${p.tokens}" onclick="selectDuration(this)">${p.minutes} min<br><span class="small">${p.tokens} 🪙</span></button>`).join('')}</div></div><div class="field"><label>Date & Time</label><input id="bookTime" type="datetime-local" min="${local}" value="${local}"></div><div class="notice">Booking charge: <b id="bookCost">${plans[0]?.tokens||0} Coins</b><br>Your balance: <b>${Number(me.tokens||0)} Coins</b><br><span class="small muted">Host accept करने के बाद exact call time schedule होगा.</span></div><button id="confirmBookingBtn" class="btn" onclick="submitBooking()">Confirm Booking</button>`)
 }
 function selectDuration(el){
-  if(window.__bookingSubmitting)return;
+  if(__bookingSubmitting)return;
   document.querySelectorAll('.duration').forEach(x=>x.classList.remove('sel'));
   el.classList.add('sel');
   selectedMinutes=Number(el.dataset.min);
@@ -557,7 +571,7 @@ async function leaveDirectCall(){const id=currentCallId;try{if(id)await api('/ap
 
 async function checkDirectForCall(){if(!me)return;try{const d=await api('/api/direct-call/pending/'+me.user_id);if(d.active&&!currentCallId){const c=d.call;if(c.status==='ringing'){openModal(`<div style="text-align:center"><div style="font-size:45px">👑</div><h2>Admin Call</h2><p>VYNORA SUPER ADMIN wants to speak with you.</p><div class="notice">Free call · No coins · No time limit</div><button class="btn green" onclick="closeModal();startDirectCall('${c.call_id}','${c.channel}')">📞 Accept Admin Call</button></div>`);}}}catch(e){}}
 
-setInterval(()=>{if(me)checkDirectForCall()},5000);
+// FIX: removed duplicate 5s poll of /api/direct-call/pending; pollIncoming() (started in boot) already checks it.
 // Do not dynamically load Telegram's SDK a second time. The SDK in <head> is
 // deferred so it cannot block the HTML/UI from rendering. Start the app after
 // DOM parsing, and never keep the loading cover visible just because the SDK
@@ -574,6 +588,25 @@ setInterval(()=>{if(me)checkDirectForCall()},5000);
     const loader=document.getElementById('bootLoading');
     if(loader) loader.classList.add('hidden');
   },1200);
+})();
+
+// FIX: block double-tap / double-submit while a request for the same action is still running.
+(function installDoubleSubmitGuards(){
+  const busy=new Set();
+  ['withdraw','submitDemo','bookingAction','joinBooking','submitHostApply','savePhoto',
+   'saveHostUpi','saveHostUpiFromPrompt','toggleHostOnline','saveFilter','sendAnnouncement',
+   'saveBanner','startAdminDirectCall','endCurrentCall'].forEach(name=>{
+    const orig=window[name];
+    if(typeof orig!=='function')return;
+    window[name]=function(...args){
+      let key;try{key=name+':'+JSON.stringify(args)}catch(e){key=name}
+      if(busy.has(key))return Promise.resolve();
+      busy.add(key);
+      let r;
+      try{r=orig.apply(this,args)}catch(e){busy.delete(key);throw e}
+      return Promise.resolve(r).finally(()=>busy.delete(key));
+    };
+  });
 })();
 </script>
 </body>
