@@ -8,8 +8,7 @@
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <style>
 :root{--bg:#050719;--card:#0e1030;--card2:#15143f;--text:#fff;--muted:#c5c9e8;--primary:#ff18d6;--primary2:#a51cff;--green:#22ef67;--red:#ff4f76;--line:#6c39d9;--gold:#ffd21a;--shadow:0 16px 40px rgba(98,20,190,.28)}
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100vh;padding-bottom:82px}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}button.card,button.recharge-plan,button.duration{color:#f7f4ff !important}button.card b,button.recharge-plan b{color:#fff !important}button.card .muted{color:#c7c1d6 !important}.app{max-width:720px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-weight:900;font-size:22px;letter-spacing:.2px}.brand span{color:#d4af37}.balance{background:linear-gradient(135deg,#22113e,#36104c);border:1px solid #a04cff;border-radius:16px;padding:8px 12px;font-weight:800}.card{background:linear-gradient(180deg,#11123a,#090b24);border:1px solid #4f2fa8;border-radius:20px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#30105a,#10133b 55%,#5b0d6f);border:1px solid #8f39ff;padding:20px;border-radius:24px}.hero h1{margin:0 0 7px;font-size:25px}.hero p{margin:0;color:#c9c1db;line-height:1.5}.row{display:flex;gap:10px;align-items:center}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.muted{color:var(--muted)}.small{font-size:12px}.title{font-size:17px;font-weight:900;margin:18px 0 10px}.btn{background:linear-gradient(135deg,#ff12d6,#a91cff);color:white;box-shadow:0 8px 20px rgba(255,18,214,.18);padding:12px 15px;border-radius:14px;font-weight:800;width:100%}.btn.secondary{background:#211a37;border:1px solid #3a2e59}.btn.green{background:linear-gradient(135deg,#1fa968,#2ddf91)}.btn.red{background:linear-gradient(135deg,#dc3757,#ff6a7e)}.btn.gold{background:linear-gradient(135deg,#ffd21a,#ff9f18);color:#211700}.btn:disabled{opacity:.45}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900;background:#171642;color:#e7e7ff;border:1px solid #6941c6}.online{color:#62f19c}.offline{color:#9690a3}.host{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;border-radius:17px;object-fit:cover;background:#282039;display:grid;place-items:center;font-size:24px;flex:0 0 auto}.host-info{min-width:0;flex:1}.host-name{font-weight:900;font-size:16px}.host-user{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{display:flex;gap:8px;margin-top:11px}.actions .btn{flex:1}.notice{background:#1b1430;border:1px solid #4a356d;padding:12px;border-radius:15px;margin:10px 0;line-height:1.45}.empty{text-align:center;padding:25px;color:var(--muted)}.nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:rgba(5,7,25,.97);backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{max-width:720px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;color:#8e879f;padding:7px 3px;border-radius:12px;font-size:11px;font-weight:800}.nav button.active{background:linear-gradient(135deg,#45119c,#8e13b8);color:white;box-shadow:0 6px 20px rgba(164,24,255,.24)}.nav b{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;max-width:720px;margin:auto;background:#110d20;border:1px solid #33284c;border-radius:25px 25px 0 0;padding:17px;max-height:90vh;overflow:auto}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#aaa2bc;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#19142b;color:white;border:1px solid #3b3055;border-radius:13px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}.duration{padding:11px;border-radius:13px;background:#19142b;border:1px solid #34294e;color:#ddd;text-align:center;font-weight:800}.duration.sel{border-color:#ff19d6;background:#3b145c;color:white}.toast{position:fixed;z-index:100;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;background:#211a32;border:1px solid #493967;padding:12px 15px;border-radius:14px;max-width:90%;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.call{position:fixed;inset:0;background:#050408;z-index:80;display:none}.call.show{display:block}.remote{position:absolute;inset:0}.remote>div{width:100%;height:100%}.local{position:absolute;right:14px;top:52px;width:118px;height:165px;border-radius:16px;overflow:hidden;background:#17121f;border:1px solid #514463;z-index:3}.local>div{width:100%;height:100%}.calltop{position:absolute;z-index:4;left:15px;right:15px;top:15px;display:flex;justify-content:space-between;align-items:center}.callbadge{background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:8px 11px;border-radius:12px}.callbottom{position:absolute;z-index:4;left:15px;right:15px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}.circle{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#2a2434;color:white;font-size:21px}.circle.end{background:#e33d58}.timer{font-size:18px;font-weight:900}.hidden{display:none!important}.stat{padding:13px;border-radius:15px;background:#18132a;border:1px solid #2e2644}.stat strong{font-size:20px;display:block}.recharge-plan{padding:13px;border-radius:15px;background:#19142b;border:1px solid #34294e;text-align:center}.recharge-plan.sel{border-color:#ff18d6;background:#3a145d;box-shadow:0 0 18px rgba(255,24,214,.18)}.history{padding:12px;border-bottom:1px solid #2a2340}.history:last-child{border-bottom:0}.status{font-size:11px;font-weight:900}.status.completed,.status.accepted,.status.scheduled,.status.calling{color:#61e998}.status.rejected,.status.cancelled{color:#ff7086}.status.pending{color:#f5c451}.announcement{border-color:#6943a0;background:linear-gradient(135deg,#24153f,#1b1530)}.boot-loading{position:fixed;inset:0;z-index:200;background:#090712;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.boot-loading.hidden{display:none!important}.boot-loading-box{width:min(92vw,420px);background:#151126;border:1px solid #3a2d59;border-radius:20px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.35)}.boot-loading-logo{width:64px;height:64px;border-radius:18px;margin-bottom:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:34px;font-weight:950;box-shadow:0 10px 28px rgba(139,92,246,.3)}.v-logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;vertical-align:middle;margin-right:7px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:22px;font-weight:950;line-height:1;box-shadow:0 6px 18px rgba(139,92,246,.25)}
-.host-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.host-big{overflow:hidden;padding:0;border-radius:16px;background:linear-gradient(180deg,#15164a,#090b24);border:1px solid #7337dc;box-shadow:0 12px 30px rgba(92,21,180,.22)}.host-photo{width:100%;height:160px;object-fit:cover;display:block;background:#17183f}.host-big-body{padding:10px}.host-big-name{font-size:16px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.verified{color:#1da1ff;font-size:17px;vertical-align:middle}.host-rate{font-weight:900;color:#fff;margin-top:4px}.host-book{margin-top:9px;background:linear-gradient(135deg,#ff12d6,#b218ff);padding:10px;border-radius:13px;text-align:center;font-weight:950}.host-status{display:inline-flex;align-items:center;gap:5px;background:rgba(10,20,20,.8);border:1px solid #19ef68;color:#42ff83;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;margin-bottom:6px}.host-dashboard{background:linear-gradient(145deg,#1c0e46,#0a0c2b);border:1px solid #8a35f2;box-shadow:0 16px 40px rgba(120,25,230,.25)}.host-dashboard-photo{width:88px;height:88px;border-radius:24px;object-fit:cover;border:2px solid #ff20d8;box-shadow:0 0 24px rgba(255,20,216,.28)}@media(max-width:420px){.host-photo{height:145px}.host-big-body{padding:8px}.host-big-name{font-size:14px}.host-rate{font-size:13px}.host-book{padding:8px;font-size:13px}}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100vh;padding-bottom:82px}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer}button.card,button.recharge-plan,button.duration{color:#f7f4ff !important}button.card b,button.recharge-plan b{color:#fff !important}button.card .muted{color:#c7c1d6 !important}.app{max-width:720px;margin:auto;padding:14px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-weight:900;font-size:22px;letter-spacing:.2px}.brand span{color:#d4af37}.balance{background:linear-gradient(135deg,#22113e,#36104c);border:1px solid #a04cff;border-radius:16px;padding:8px 12px;font-weight:800}.card{background:linear-gradient(180deg,#11123a,#090b24);border:1px solid #4f2fa8;border-radius:20px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}.hero{background:linear-gradient(135deg,#30105a,#10133b 55%,#5b0d6f);border:1px solid #8f39ff;padding:20px;border-radius:24px}.hero h1{margin:0 0 7px;font-size:25px}.hero p{margin:0;color:#c9c1db;line-height:1.5}.row{display:flex;gap:10px;align-items:center}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.muted{color:var(--muted)}.small{font-size:12px}.title{font-size:17px;font-weight:900;margin:18px 0 10px}.btn{background:linear-gradient(135deg,#ff12d6,#a91cff);color:white;box-shadow:0 8px 20px rgba(255,18,214,.18);padding:12px 15px;border-radius:14px;font-weight:800;width:100%}.btn.secondary{background:#211a37;border:1px solid #3a2e59}.btn.green{background:linear-gradient(135deg,#1fa968,#2ddf91)}.btn.red{background:linear-gradient(135deg,#dc3757,#ff6a7e)}.btn.gold{background:linear-gradient(135deg,#ffd21a,#ff9f18);color:#211700}.btn:disabled{opacity:.45}.pill{display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:900;background:#171642;color:#e7e7ff;border:1px solid #6941c6}.online{color:#62f19c}.offline{color:#9690a3}.host{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;border-radius:17px;object-fit:cover;background:#282039;display:grid;place-items:center;font-size:24px;flex:0 0 auto}.host-info{min-width:0;flex:1}.host-name{font-weight:900;font-size:16px}.host-user{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.actions{display:flex;gap:8px;margin-top:11px}.actions .btn{flex:1}.notice{background:#1b1430;border:1px solid #4a356d;padding:12px;border-radius:15px;margin:10px 0;line-height:1.45}.empty{text-align:center;padding:25px;color:var(--muted)}.nav{position:fixed;z-index:20;left:0;right:0;bottom:0;background:rgba(5,7,25,.97);backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navin{max-width:720px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:transparent;color:#8e879f;padding:7px 3px;border-radius:12px;font-size:11px;font-weight:800}.nav button.active{background:linear-gradient(135deg,#45119c,#8e13b8);color:white;box-shadow:0 6px 20px rgba(164,24,255,.24)}.nav b{display:block;font-size:19px;margin-bottom:2px}.page{display:none}.page.active{display:block}.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;max-width:720px;margin:auto;background:#110d20;border:1px solid #33284c;border-radius:25px 25px 0 0;padding:17px;max-height:90vh;overflow:auto}.field{margin:10px 0}.field label{display:block;font-size:12px;color:#aaa2bc;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#19142b;color:white;border:1px solid #3b3055;border-radius:13px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}.duration{padding:11px;border-radius:13px;background:#19142b;border:1px solid #34294e;color:#ddd;text-align:center;font-weight:800}.duration.sel{border-color:#ff19d6;background:#3b145c;color:white}.toast{position:fixed;z-index:100;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;background:#211a32;border:1px solid #493967;padding:12px 15px;border-radius:14px;max-width:90%;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.call{position:fixed;inset:0;background:#050408;z-index:80;display:none}.call.show{display:block}.remote{position:absolute;inset:0}.remote>div{width:100%;height:100%}.local{position:absolute;right:14px;top:52px;width:118px;height:165px;border-radius:16px;overflow:hidden;background:#17121f;border:1px solid #514463;z-index:3}.local>div{width:100%;height:100%}.calltop{position:absolute;z-index:4;left:15px;right:15px;top:15px;display:flex;justify-content:space-between;align-items:center}.callbadge{background:rgba(0,0,0,.45);backdrop-filter:blur(8px);padding:8px 11px;border-radius:12px}.callbottom{position:absolute;z-index:4;left:15px;right:15px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}.circle{width:55px;height:55px;border-radius:50%;display:grid;place-items:center;background:#2a2434;color:white;font-size:21px}.circle.end{background:#e33d58}.timer{font-size:18px;font-weight:900}.hidden{display:none!important}.stat{padding:13px;border-radius:15px;background:#18132a;border:1px solid #2e2644}.stat strong{font-size:20px;display:block}.recharge-plan{padding:13px;border-radius:15px;background:#19142b;border:1px solid #34294e;text-align:center}.recharge-plan.sel{border-color:#ff18d6;background:#3a145d;box-shadow:0 0 18px rgba(255,24,214,.18)}.history{padding:12px;border-bottom:1px solid #2a2340}.history:last-child{border-bottom:0}.status{font-size:11px;font-weight:900}.status.completed,.status.accepted,.status.scheduled,.status.calling{color:#61e998}.status.rejected,.status.cancelled{color:#ff7086}.status.pending{color:#f5c451}.announcement{border-color:#6943a0;background:linear-gradient(135deg,#24153f,#1b1530)}.boot-loading{position:fixed;inset:0;z-index:200;background:#090712;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}.boot-loading.hidden{display:none!important}.boot-loading-box{width:min(92vw,420px);background:#151126;border:1px solid #3a2d59;border-radius:20px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.35)}.boot-loading-logo{width:64px;height:64px;border-radius:18px;margin-bottom:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:34px;font-weight:950;box-shadow:0 10px 28px rgba(139,92,246,.3)}.v-logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;vertical-align:middle;margin-right:7px;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:22px;font-weight:950;line-height:1;box-shadow:0 6px 18px rgba(139,92,246,.25)}.host-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.host-big{overflow:hidden;padding:0;border-radius:16px;background:linear-gradient(180deg,#15164a,#090b24);border:1px solid #7337dc;box-shadow:0 12px 30px rgba(92,21,180,.22)}.host-photo{width:100%;height:160px;object-fit:cover;display:block;background:#17183f}.host-big-body{padding:10px}.host-big-name{font-size:16px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.verified{color:#1da1ff;font-size:17px;vertical-align:middle}.host-rate{font-weight:900;color:#fff;margin-top:4px}.host-book{margin-top:9px;background:linear-gradient(135deg,#ff12d6,#b218ff);padding:10px;border-radius:13px;text-align:center;font-weight:950}.host-status{display:inline-flex;align-items:center;gap:5px;background:rgba(10,20,20,.8);border:1px solid #19ef68;color:#42ff83;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900;margin-bottom:6px}.host-dashboard{background:linear-gradient(145deg,#1c0e46,#0a0c2b);border:1px solid #8a35f2;box-shadow:0 16px 40px rgba(120,25,230,.25)}.host-dashboard-photo{width:88px;height:88px;border-radius:24px;object-fit:cover;border:2px solid #ff20d8;box-shadow:0 0 24px rgba(255,20,216,.28)}@media(max-width:420px){.host-photo{height:145px}.host-big-body{padding:8px}.host-big-name{font-size:14px}.host-rate{font-size:13px}.host-book{padding:8px;font-size:13px}}@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -21,8 +20,9 @@
     <div id="announcement" class="notice announcement hidden"></div>
     <div class="between"><div><div class="title" style="margin-bottom:2px">Available Hosts</div><div class="small muted">Choose a host and book your private call</div></div><button class="pill" onclick="loadHosts()">↻ Refresh</button></div>
     <div id="homeHostList"></div>
+    
     <div class="notice" style="border-color:#6d5822;background:linear-gradient(135deg,#17130a,#0f0f0f)"><b style="color:#d4af37">🪙 Recharge Plans</b><br><span class="small">₹50 → 50 Coins · ₹150 → 150 Coins · ₹300 → 300 Coins · ₹600 → 600 Coins · ₹1500 → 1500 Coins</span><br><button class="btn secondary" style="margin-top:9px" onclick="go('wallet')">Recharge</button></div>
-    <div id="demoHome" class="card hidden"></div>
+    
     <div id="hostHome" class="card hidden"></div>
     <div id="adminHome" class="card hidden"></div>
   </section>
@@ -129,15 +129,9 @@ function photo(url,name){return url?`<img class="avatar" src="${esc(url)}" onerr
 
 async function boot(){
   const loader=$('bootLoading');
-  // Paint the complete app shell first. Telegram's SDK is loaded after the
-  // first frame so a slow telegram.org connection cannot block the UI.
   if(loader) loader.classList.add('hidden');
   try{
     syncTelegramSession();
-
-    // A launch-token URL already carries a verified session. Do NOT wait for
-    // telegram.org/js to identify the user; this is what makes direct links
-    // open immediately even when Telegram's SDK CDN is slow.
     let tg=getTG();
     let u=tg?.initDataUnsafe?.user||{};
     let userId=Number(u.id||0);
@@ -159,8 +153,6 @@ async function boot(){
     }
     if(!userId) throw new Error('Telegram user session could not be identified');
 
-    // Keep the first request small and parallel. Host/announcement data is
-    // deliberately loaded after the account shell is ready.
     const cfgPromise=api('/api/config',{timeoutMs:2500});
     const startPromise=jsonApi('/api/start',{
       user_id:userId,
@@ -168,12 +160,9 @@ async function boot(){
       username:u.username||'',
       country:'IN'
     });
-    // FIX: share this request with retryStartupData() so /api/start is not sent twice.
     window.__startPromise=startPromise;
     startPromise.catch(()=>{if(window.__startPromise===startPromise)window.__startPromise=null});
 
-    // IMPORTANT: never keep the user behind a long loading screen.
-    // Open the complete app shell almost immediately; account data continues in background.
     try{
       const [cfg,start]=await Promise.all([cfgPromise,startPromise]);
       config=cfg;
@@ -187,15 +176,12 @@ async function boot(){
       if(loader) loader.classList.add('hidden');
     }catch(e){
       console.warn('Initial data delayed:',e);
-      // Do not remove or replace any app options; only hide the loading cover.
       renderProfile();
       renderHome();
       renderWallet();
       if(loader) loader.classList.add('hidden');
-      setTimeout(retryStartupData,800);
     }
 
-    // Never make hosts/announcement block the first screen.
     if(loader) loader.classList.add('hidden');
     Promise.allSettled([api('/api/announcement',{timeoutMs:3500}).then(d=>{if(d.message){$('announcement').innerHTML='📢 <b>Announcement</b><br>'+esc(d.message);$('announcement').classList.remove('hidden')}}).catch(()=>{}), loadHosts()]);
 
@@ -204,31 +190,7 @@ async function boot(){
     window.__incomingPoll=setInterval(pollIncoming,5000);
   }catch(e){
     toast('❌ '+e.message);
-    // Do not leave the user staring at a loader indefinitely.
     if(loader) loader.classList.add('hidden');
-  }
-}
-
-let startupRetryCount=0;
-async function retryStartupData(){
-  if(me?.user_id || startupRetryCount>=5) return;
-  startupRetryCount++;
-  try{
-    const tg=getTG();
-    const u=tg?.initDataUnsafe?.user||{};
-    const id=Number(u.id||0);
-    if(!id) return;
-    // FIX: reuse the in-flight /api/start from boot() instead of sending a second one.
-    const startReq=window.__startPromise||jsonApi('/api/start',{user_id:id,name:[u.first_name,u.last_name].filter(Boolean).join(' ')||'User',username:u.username||'',country:'IN'});
-    window.__startPromise=startReq;
-    startReq.catch(()=>{if(window.__startPromise===startReq)window.__startPromise=null});
-    const [cfg,start]=await Promise.all([api('/api/config',{timeoutMs:3000}),startReq]);
-    config=cfg; me=start.user;
-    $('upiId').textContent=config.upi_id||'vynoralive@slc';
-    $('upiName').textContent=config.upi_name||'Rajnish Kumar';
-    updateBalance(); renderProfile(); renderHome(); renderWallet();
-  }catch(e){
-    if(startupRetryCount<5) setTimeout(retryStartupData,2500);
   }
 }
 
@@ -241,35 +203,26 @@ function updateBalance(){
 }
 
 async function refreshUser(userId=null){
-  const tg=getTG();
-  const u=tg?.initDataUnsafe?.user||{};
-
-  const id=Number(
-    userId||u.id||me?.user_id||me?.id||0
-  );
-
-  if(!id){
-    throw new Error('Telegram user session could not be identified');
-  }
-
+  const tg=getTG(); const u=tg?.initDataUnsafe?.user||{};
+  const id=Number(userId||u.id||me?.user_id||me?.id||0);
+  if(!id) throw new Error('Telegram user session could not be identified');
   const d=await api('/api/user/'+id);
-
-  me=d.user;
-  me.host=d.host;
-  me.is_admin=d.is_admin;
-
+  me=d.user; me.host=d.host; me.is_admin=d.is_admin;
   updateBalance();
 }
+
 async function loadAnnouncement(){try{const d=await api('/api/announcement');if(d.message){$('announcement').innerHTML='📢 <b>Announcement</b><br>'+esc(d.message);$('announcement').classList.remove('hidden')}}catch(e){}}
+
 function renderHome(){
   if($('homeHostList')) $('homeHostList').innerHTML = hosts.length ? renderHostsHtml() : '<div class="empty">Hosts load ho rahe hain…</div>';
-  if(me?.demo_used){$('demoHome').classList.add('hidden')}else{$('demoHome').classList.remove('hidden');$('demoHome').innerHTML='<div class="between"><b>🎁 First-Use Free Demo</b><span class="pill">20 Seconds · FREE</span></div><p class="small muted">🎉 पहली बार आपके लिए 20 सेकंड का <b>Free Demo Call</b> उपलब्ध है। Demo paid booking से अलग है और कोई Coin नहीं कटेगा.</p><p class="small muted">⏳ App जल्दी खुलेगा; बाकी data background में load होगा.</p><button class="btn green" onclick="openDemoHostPicker()">🎁 Start Free Demo</button>'}
-  if(String(me?.host?.status||'').toLowerCase()==='approved'){$('hostHome').classList.remove('hidden');$('hostHome').innerHTML=`<div class="between"><b>🎙️ Host Dashboard</b><span class="pill ${me.host.online?'online':'offline'}">${me.host.online?'🟢 ONLINE':'⚫ OFFLINE'}</span></div><p class="small muted">Earnings: ₹${Number(me.host.available_earnings||0).toFixed(2)} · Calls: ${Number(me.host.total_tokens||0)}</p><div class="actions"><button class="btn ${me.host.online?'red':'green'}" onclick="toggleHostOnline()">${me.host.online?'GO OFFLINE':'GO ONLINE'}</button><button class="btn secondary" onclick="go('profile')">🎙️ Host Dashboard</button></div>`}
+  if(String(me?.host?.status||'').toLowerCase()==='approved'){
+    $('hostHome').classList.remove('hidden');
+    $('hostHome').innerHTML=`<div class="between"><b>🎙️ Host Dashboard</b><span class="pill ${me.host.online?'online':'offline'}">${me.host.online?'🟢 ONLINE':'⚫ OFFLINE'}</span></div><p class="small muted">Earnings: ₹${Number(me.host.available_earnings||0).toFixed(2)}</p><div class="actions"><button class="btn ${me.host.online?'red':'green'}" onclick="toggleHostOnline()">${me.host.online?'GO OFFLINE':'GO ONLINE'}</button><button class="btn secondary" onclick="go('profile')">🎙️ Host Dashboard</button></div>`
+  }
   if(me?.is_admin){$('adminHome').classList.remove('hidden');$('adminHome').innerHTML='<b>👑 VYNORA LIVE — VERIFIED SUPER ADMIN</b><p class="small muted">Admin dashboard Profile में उपलब्ध है.</p><button class="btn" onclick="go(\'profile\');renderAdmin()">Open Admin</button>'}
 }
 
 let __hostsPromise=null;
-// FIX: share one in-flight /api/hosts request between boot, tab switch and Refresh.
 function loadHosts(){
   if(__hostsPromise)return __hostsPromise;
   __hostsPromise=_loadHostsImpl().finally(()=>{__hostsPromise=null});
@@ -277,7 +230,6 @@ function loadHosts(){
 }
 async function _loadHostsImpl(){
   try{
-    // Hosts are never allowed to block the main screen for minutes.
     hosts=await api('/api/hosts',{timeoutMs:5000});
     renderHosts();
     if(typeof renderHome==='function' && me) renderHome();
@@ -286,30 +238,27 @@ async function _loadHostsImpl(){
   }
 }
 function renderHostsHtml(){
-  const real=hosts.filter(h=>String(h.country||'IN').toUpperCase()==='IN'&&!h.demo),foreign=hosts.filter(h=>String(h.country||'').toUpperCase()!=='IN'||h.demo);
-  let html='';
-  if(real.length)html+='<div class="title">🇮🇳 India Hosts</div><div class="host-grid">'+real.map(hostCard).join('')+'</div>';
-  if(foreign.length)html+='<div class="title">🌍 Demo / Foreign Hosts</div><div class="host-grid">'+foreign.map(hostCard).join('')+'</div>';
-  return html||'<div class="empty">अभी कोई approved Host उपलब्ध नहीं है.</div>';
+  const real=hosts.filter(h=>String(h.country||'IN').toUpperCase()==='IN'&&!h.demo);
+  if(real.length) return '<div class="title">🇮🇳 India Hosts</div><div class="host-grid">'+real.map(hostCard).join('')+'</div>';
+  return '<div class="empty">अभी कोई approved Host उपलब्ध नहीं है.</div>';
 }
 function renderHosts(){
   const html=renderHostsHtml();
   $('hostList').innerHTML=html;
   if($('homeHostList')) $('homeHostList').innerHTML=html;
 }
-function hostCard(h){const allowed=String(h.country||'IN').toUpperCase()==='IN'&&!h.demo;const id=Number(h.host_id||h.user_id);return `<div class="host-big"><div style="position:relative">${h.photo_url?`<img class="host-photo" src="${esc(h.photo_url)}" alt="${esc(h.name||'Host')}" onerror="this.style.display='none'">`:`<div class="host-photo" style="display:grid;place-items:center;font-size:54px">👤</div>`}<div style="position:absolute;left:8px;top:8px" class="host-status">${h.online?'🟢 ONLINE':'⚫ OFFLINE'}</div></div><div class="host-big-body"><div class="host-big-name">${esc(h.name||'Host')} <span class="verified">✓</span></div><div class="small muted">Vynora Verified Host · ${esc(h.country_name||'India')}</div><div class="host-rate">🪙 ₹50/min starting</div><div class="small muted">Host ID: ${id}</div><button class="host-book" ${(!allowed||!h.online)?'disabled style="opacity:.45;cursor:not-allowed;width:100%;border:0;color:#fff"':''} onclick="openBooking(${id})">📹 ${!allowed?'Not Available':!h.online?'Offline':'Book Now'}</button><button class="btn secondary" style="margin-top:7px" onclick="viewHost(${id})">View Profile</button></div></div>`}
+function hostCard(h){
+  const allowed=String(h.country||'IN').toUpperCase()==='IN'&&!h.demo;
+  const id=Number(h.host_id||h.user_id);
+  return `<div class="host-big"><div style="position:relative">${h.photo_url?`<img class="host-photo" src="${esc(h.photo_url)}" alt="${esc(h.name||'Host')}" onerror="this.style.display='none'">`:`<div class="host-photo" style="display:grid;place-items:center;font-size:54px">👤</div>`}<div style="position:absolute;left:8px;top:8px" class="host-status">${h.online?'🟢 ONLINE':'⚫ OFFLINE'}</div></div><div class="host-big-body"><div class="host-big-name">${esc(h.name||'Host')} <span class="verified">✓</span></div><div class="small muted">Vynora Verified Host · ${esc(h.country_name||'India')}</div><div class="host-rate">🪙 ₹50/min starting</div><div class="small muted">Host ID: ${id}</div><button class="host-book" ${(!allowed||!h.online)?'disabled style="opacity:.45;cursor:not-allowed;width:100%;border:0;color:#fff"':''} onclick="openBooking(${id})">📹 ${!allowed?'Not Available':!h.online?'Offline':'Book Now'}</button><button class="btn secondary" style="margin-top:7px" onclick="viewHost(${id})">View Profile</button></div></div>`
+}
 async function viewHost(id){try{selectedHost=await api('/api/host/'+id);openModal(`<div class="between"><h2 style="margin:0">${esc(selectedHost.name)}</h2><button class="pill" onclick="closeModal()">✕</button></div><div style="text-align:center;margin:15px 0">${photo(selectedHost.photo_url,selectedHost.name)}<p class="muted">Host ID: <b>${Number(selectedHost.host_id||id)}</b></p><span class="pill ${selectedHost.online?'online':'offline'}">${selectedHost.online?'🟢 ONLINE':'⚫ OFFLINE'}</span></div><p class="small muted">${esc(selectedHost.bio||'Verified Vynora Live Host')}<br>India-based private 1-to-1 video calls.</p><button class="btn" ${selectedHost.online?'':'disabled'} onclick="openBooking(${id})">📅 Book Slot</button>`)}catch(e){toast('❌ '+e.message)}}
-
-
-async function openDemoHostPicker(){try{await loadHosts();const online=hosts.filter(h=>h.online&&!h.demo);if(!online.length){toast('अभी कोई online Real Host उपलब्ध नहीं है');return}openModal(`<h2 style="margin-top:0">🎁 First-Use Free Demo</h2><p class="small muted">केवल पहली बार · 20 seconds · FREE</p>${online.map(h=>`<div class="card"><div class="host">${photo(h.photo_url,h.name)}<div class="host-info"><b>${esc(h.name)}</b><br><span class="small muted">🟢 ONLINE · Host ID ${Number(h.host_id||h.user_id)}</span></div></div><button class="btn green" style="margin-top:10px" onclick="selectDemoHost(${Number(h.host_id||h.user_id)})">🎁 Request Demo</button></div>`).join('')}`)}catch(e){toast('❌ '+e.message)}}
-async function selectDemoHost(id){const h=hosts.find(x=>Number(x.host_id||x.user_id)===Number(id));if(!h)return;const minDate=new Date(Date.now()+2*60*1000);minDate.setSeconds(0,0);const local=new Date(minDate.getTime()-minDate.getTimezoneOffset()*60000).toISOString().slice(0,16);openModal(`<h2 style="margin-top:0">🎁 Free Demo</h2><div class="host">${photo(h.photo_url,h.name)}<div><b>${esc(h.name)}</b><br><span class="small online">🟢 ONLINE</span></div></div><div class="field"><label>Date & Time</label><input id="demoTime" type="datetime-local" min="${local}" value="${local}"></div><div class="notice"><b>20 Seconds · FREE</b><br>No Coins will be deducted. Timer starts only when both connect.</div><button class="btn green" onclick="submitDemo(${Number(id)})">Confirm Free Demo</button>`)}
-async function submitDemo(hostId){try{const ts=Math.floor(new Date($('demoTime').value).getTime()/1000);await jsonApi('/api/demo/book',{user_id:me.user_id,host_id:hostId,minutes:1,requested_start:ts});closeModal();toast('🎁 Free Demo request भेज दिया गया');await refreshUser();go('bookings');await loadBookings()}catch(e){toast('❌ '+e.message)}}
 
 function openBooking(hostId){
   __bookingSubmitting=false;
   closeModal();
   const h=hosts.find(x=>Number(x.host_id||x.user_id)===Number(hostId))||selectedHost;if(!h)return;
-  if(String(h.country||'').toUpperCase()!=='IN'||h.demo){toast('⚠️ यह Host book नहीं किया जा सकता। अभी केवल India-based Hosts available हैं।');return}
+  if(String(h.country||'').toUpperCase()!=='IN'||h.demo){toast('⚠️ यह Host book नहीं किया जा सकता।');return}
   if(!h.online){toast('⚫ Host अभी offline है');return}
   selectedHost=h;const plans=config?.booking_plans||[];selectedMinutes=Number(plans[0]?.minutes||1);
   const minDate=new Date(Date.now()+2*60*1000);minDate.setSeconds(0,0);const local=new Date(minDate.getTime()-minDate.getTimezoneOffset()*60000).toISOString().slice(0,16);
@@ -335,12 +284,10 @@ async function submitBooking(){
     const plan=(config.booking_plans||[]).find(p=>Number(p.minutes)===selectedMinutes);
     if(!plan)throw new Error('Invalid duration');
     if(Number(me.tokens)<Number(plan.tokens))throw new Error('Insufficient Coins. पहले recharge करें.');
-    const requestKey=`${me.user_id}:${Number(selectedHost.host_id||selectedHost.user_id)}:${selectedMinutes}:${ts}`; await jsonApi('/api/book-slot',{user_id:me.user_id,host_id:Number(selectedHost.host_id||selectedHost.user_id),minutes:selectedMinutes,requested_start:ts,request_key:requestKey});
-
-    // Server has confirmed the booking. Do not wait for secondary balance/history
-    // refreshes, because those requests are not part of the booking itself.
+    const requestKey=`${me.user_id}:${Number(selectedHost.host_id||selectedHost.user_id)}:${selectedMinutes}:${ts}`;
+    await jsonApi('/api/book-slot',{user_id:me.user_id,host_id:Number(selectedHost.host_id||selectedHost.user_id),minutes:selectedMinutes,requested_start:ts,request_key:requestKey});
     closeModal();
-    toast('✅ Booking request सुरक्षित है — duplicate request नहीं भेजी गई');
+    toast('✅ Booking request भेज दी गई');
     go('bookings');
     Promise.allSettled([refreshUser(),loadBookings()]);
   }catch(e){
@@ -358,34 +305,18 @@ async function loadBookings(){
   if(box && !box.dataset.hasContent) box.innerHTML='<div class="empty">⏳ Loading bookings…</div>';
   try{
     const d=await api('/api/bookings?user_id='+me.user_id+'&role=all',{timeoutMs:8000});
-    const mine=[];
-    const seen=new Set();
+    const mine=[]; const seen=new Set();
     for(const b of (Array.isArray(d)?d:[])){
       if(seen.has(b.booking_id))continue;
       seen.add(b.booking_id);
       const isHost=Number(b.host_id)===Number(me.user_id);
-      // A host should see incoming bookings as host cards; a user sees their own booking.
       if(isHost) mine.push({...b,__host:true});
       else if(Number(b.user_id)===Number(me.user_id)) mine.push(b);
     }
     renderBookings(mine);
     if(box) box.dataset.hasContent='1';
   }catch(e){
-    // One short retry handles Render/Mongo cold-starts without showing a false
-    // timeout to the user immediately.
-    try{
-      await new Promise(r=>setTimeout(r,700));
-      const d=await api('/api/bookings?user_id='+me.user_id+'&role=all',{timeoutMs:8000});
-      const mine=[]; const seen=new Set();
-      for(const b of (Array.isArray(d)?d:[])){
-        if(seen.has(b.booking_id))continue; seen.add(b.booking_id);
-        const isHost=Number(b.host_id)===Number(me.user_id);
-        if(isHost) mine.push({...b,__host:true}); else if(Number(b.user_id)===Number(me.user_id)) mine.push(b);
-      }
-      renderBookings(mine); if(box) box.dataset.hasContent='1';
-    }catch(e2){
-      if(box) box.innerHTML='<div class="empty">⚠️ Bookings अभी load नहीं हो सकीं. <button class="pill" onclick="loadBookings()">↻ Retry</button></div>';
-    }
+    if(box) box.innerHTML='<div class="empty">⚠️ Bookings load नहीं हो सकीं. <button class="pill" onclick="loadBookings()">↻ Retry</button></div>';
   }finally{__bookingsLoading=false}
 }
 function renderBookings(arr){
@@ -554,9 +485,42 @@ async function openNotifications(){try{const d=await api('/api/notifications/'+m
 function openTutorial(){openModal(`<h2 style="margin-top:0">📚 Vynora Live Help</h2><div class="notice"><b>1.</b> Real Host चुनें → Duration चुनें → Booking करें.<br><br><b>2.</b> Host Accept और Schedule करेगा.<br><br><b>3.</b> Scheduled time पर User और Host दोनों JOIN CALL करें.<br><br><b>4.</b> Timer तभी शुरू होता है जब दोनों actual Agora media session में connect हों.<br><br><b>5.</b> Call complete होने पर actual connected duration के अनुसार settlement होता है. Host को 60%, Platform को 40%.</div><button class="btn" onclick="closeModal()">Got it</button>`)}
 function openSupport(){const url=config?.support_url||'https://t.me/VynoraSupport';try{tg?.openTelegramLink?.(url)}catch(e){location.href=url}}
 
-function renderAdmin(){if(!me?.is_admin){$('adminBox').innerHTML='';return}$('adminBox').innerHTML=`<div class="title">Admin Dashboard</div><div class="card"><b>👑 VYNORA LIVE — VERIFIED SUPER ADMIN</b><div class="actions"><button class="btn" onclick="loadAdmin()">📊 Dashboard</button><button class="btn secondary" onclick="openAnnouncement()">📢 Announcement</button></div><div class="actions"><button class="btn secondary" onclick="openBannerManager()">🖼️ Banner</button><button class="btn secondary" onclick="openAdminCall()">📞 Direct Call</button></div><div class="actions"><button class="btn secondary" onclick="loadAdminData('withdrawals')">💸 Withdrawals</button><button class="btn secondary" onclick="loadAdminData('calls')">📹 Call History</button></div><div class="actions"><button class="btn secondary" onclick="loadAdminData('recharges')">💳 Recharge History</button><button class="btn secondary" onclick="loadAdminData('hosts')">🎙️ Hosts</button></div></div><div id="adminStats"></div>`}
+function renderAdmin(){if(!me?.is_admin){$('adminBox').innerHTML='';return}$('adminBox').innerHTML=`<div class="title">Admin Dashboard</div><div class="card"><b>👑 VYNORA LIVE — VERIFIED SUPER ADMIN</b><div class="actions"><button class="btn" onclick="loadAdmin()">📊 Dashboard</button><button class="btn secondary" onclick="openAnnouncement()">📢 Announcement</button></div><div class="actions"><button class="btn secondary" onclick="openBannerManager()">🖼️ Banner</button><button class="btn secondary" onclick="openAdminCall()">📞 Direct Call</button></div><div class="actions"><button class="btn secondary" onclick="loadAdminData('withdrawals')">💸 Withdrawals</button><button class="btn secondary" onclick="loadAdminData('calls')">📹 Call History</button></div><div class="actions"><button class="btn secondary" onclick="loadAdminData('recharges')">💳 Recharge History</button><button class="btn secondary" onclick="loadAdminData('hosts')">🎙️ Hosts</button></div><div class="actions"><button class="btn gold" onclick="openUPISettings()">💳 <b>UPI Settings</b></button></div></div><div id="adminStats"></div>`}
 
-async function loadAdmin(){try{const d=await api('/api/admin/overview/'+me.user_id);$('adminStats').innerHTML=`<div class="grid"><div class="stat">Users<strong>${d.users}</strong></div><div class="stat">Hosts<strong>${d.hosts}</strong></div><div class="stat">Online<strong>${d.online_hosts}</strong></div><div class="stat">Pending Host<strong>${d.pending_hosts}</strong></div><div class="stat">Pending Recharge<strong>${d.recharge_requests}</strong></div><div class="stat">Withdrawals<strong>${d.pending_withdrawals}</strong></div><div class="stat">Calls<strong>${d.total_calls}</strong></div><div class="stat">Minutes<strong>${d.total_minutes}</strong></div><div class="stat">Platform ₹<strong>${Number(d.platform_earnings||0).toFixed(0)}</strong></div><div class="stat">Host ₹<strong>${Number(d.host_earnings||0).toFixed(0)}</strong></div></div>`}catch(e){toast('❌ '+e.message)}}
+async function openUPISettings(){
+  try{
+    const d = await api('/api/config');
+    openModal(`
+      <div class="between"><h2 style="margin:0">💳 UPI Settings</h2><button class="pill" onclick="closeModal()">✕</button></div>
+      <p class="small muted">यहाँ UPI बदलने पर Recharge page पर तुरंत reflect होगा.</p>
+      <div class="field"><label>UPI ID</label><input id="adminUpiId" value="${esc(d.upi_id)}" placeholder="yourname@bank"></div>
+      <div class="field"><label>Account Holder Name</label><input id="adminUpiName" value="${esc(d.upi_name)}" placeholder="Full Name"></div>
+      <div class="notice">⚠️ सही UPI डालें — गलत UPI से payment fail होगी.</div>
+      <button id="saveUpiBtn" class="btn gold" onclick="saveUPISettings()">💾 Save UPI</button>
+    `);
+  }catch(e){ toast('❌ '+e.message); }
+}
+
+async function saveUPISettings(){
+  const btn = $('saveUpiBtn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try{
+    const upi_id = $('adminUpiId').value.trim();
+    const upi_name = $('adminUpiName').value.trim();
+    if(!upi_id || !upi_id.includes('@')) throw new Error('Valid UPI ID required');
+    await jsonApi('/api/admin/upi-settings', { admin_id: me.user_id, upi_id, upi_name });
+    config = await api('/api/config');
+    $('upiId').textContent = config.upi_id;
+    $('upiName').textContent = config.upi_name;
+    closeModal();
+    toast('✅ UPI updated successfully');
+  }catch(e){
+    toast('❌ '+e.message);
+    btn.disabled = false; btn.textContent = '💾 Save UPI';
+  }
+}
+
+async function loadAdmin(){try{const d=await api('/api/admin/overview/'+me.user_id);$('adminStats').innerHTML=`<div class="grid"><div class="stat">Users<strong>${d.users}</strong></div><div class="stat">Hosts<strong>${d.hosts}</strong></div><div class="stat">Online<strong>${d.online_hosts}</strong></div><div class="stat">Pending Host<strong>${d.pending_hosts}</strong></div><div class="stat">Pending Recharge<strong>${d.recharge_requests}</strong></div><div class="stat">Withdrawals<strong>${d.pending_withdrawals}</strong></div><div class="stat">Calls<strong>${d.total_calls}</strong></div><div class="stat">Minutes<strong>${d.total_minutes}</strong></div></div>`}catch(e){toast('❌ '+e.message)}}
 async function loadAdminData(type){try{const d=await api('/api/admin/'+type+'/'+me.user_id);const rows=Array.isArray(d)?d:[];openModal(`<h2 style="margin-top:0">${esc(type[0].toUpperCase()+type.slice(1))}</h2>${rows.length?rows.slice(0,100).map(x=>`<div class="history"><b>${esc(x.withdrawal_id||x.booking_id||x.recharge_id||x.name||x.user_id||'-')}</b><br><span class="small muted">${esc(x.status||'')} · ${x.amount!=null?'₹'+Number(x.amount).toFixed(2):x.tokens!=null?x.tokens+' Coins':''} · ${x.created_at?fmtTime(x.created_at):''}</span></div>`).join(''):'<div class="empty">No records.</div>'}`)}catch(e){toast('❌ '+e.message)}}
 function openBannerManager(){openModal(`<h2 style="margin-top:0">🖼️ Banner Management</h2><div class="field"><label>Banner Text</label><input id="bannerText" placeholder="Banner text"></div><div class="field"><label>Banner Image</label><input id="bannerFile" type="file" accept="image/*"></div><button class="btn" onclick="saveBanner()">Publish Banner</button>`)}
 async function saveBanner(){try{const fd=new FormData();fd.append('user_id',me.user_id);fd.append('text',$('bannerText').value.trim());const f=$('bannerFile').files?.[0];if(f)fd.append('image',f);await api('/api/admin/banner',{method:'POST',body:fd});closeModal();await loadAnnouncement();toast('✅ Banner published')}catch(e){toast('❌ '+e.message)}}
@@ -565,17 +529,9 @@ function openAnnouncement(){openModal(`<h2 style="margin-top:0">📢 Announcemen
 async function sendAnnouncement(){try{const m=$('announcementText').value.trim();if(!m)throw new Error('Message खाली है');await jsonApi('/api/announcement',{user_id:me.user_id,message:m});closeModal();await loadAnnouncement();toast('✅ Announcement published')}catch(e){toast('❌ '+e.message)}}
 function openAdminCall(){openModal(`<h2 style="margin-top:0">📞 Admin Direct Call</h2><p class="small muted">Free call. No coins and no time limit.</p><div class="field"><label>User / Host Telegram ID</label><input id="adminTarget" type="number" placeholder="Telegram ID"></div><button class="btn" onclick="startAdminDirectCall()">Call Now</button>`)}
 async function startAdminDirectCall(){try{const target=Number($('adminTarget').value);if(!target)throw new Error('Target ID डालें');const d=await jsonApi('/api/admin/direct-call',{admin_id:me.user_id,target_id:target});closeModal();await startDirectCall(d.call_id,d.channel);toast('📞 Direct call started')}catch(e){toast('❌ '+e.message)}}
-async function loadAdminCalls(){try{const d=await api('/api/admin/direct-calls/'+me.user_id);openModal(`<h2 style="margin-top:0">📞 Direct Calls</h2>${d.length?d.map(x=>`<div class="history"><b>${x.target_id}</b><br><span class="small muted">${x.status} · ${fmtTime(x.created_at)}</span>${x.status!=='ended'?`<button class="btn" style="margin-top:8px" onclick="closeModal();startDirectCall('${x.call_id}','${x.channel}')">Join</button>`:''}</div>`).join(''):'<div class=empty>No calls</div>'}`)}catch(e){toast('❌ '+e.message)}}
 async function startDirectCall(callId,channel){currentCallId=callId;currentCallType='admin';$('callName').textContent='👑 Vynora Admin Call';$('callState').textContent='Free • No time limit';$('callTimer').textContent='FREE';$('callScreen').classList.add('show');try{await jsonApi('/api/direct-call/join/'+callId+'?user_id='+me.user_id,{});await initAgora(channel)}catch(e){toast('❌ '+e.message);await leaveDirectCall()}}
 async function leaveDirectCall(){const id=currentCallId;try{if(id)await api('/api/direct-call/end/'+id+'?user_id='+me.user_id,{method:'POST'})}catch(e){}await cleanupAgora(true);$('callScreen').classList.remove('show');currentCallId=null;currentCallType=null}
 
-async function checkDirectForCall(){if(!me)return;try{const d=await api('/api/direct-call/pending/'+me.user_id);if(d.active&&!currentCallId){const c=d.call;if(c.status==='ringing'){openModal(`<div style="text-align:center"><div style="font-size:45px">👑</div><h2>Admin Call</h2><p>VYNORA SUPER ADMIN wants to speak with you.</p><div class="notice">Free call · No coins · No time limit</div><button class="btn green" onclick="closeModal();startDirectCall('${c.call_id}','${c.channel}')">📞 Accept Admin Call</button></div>`);}}}catch(e){}}
-
-// FIX: removed duplicate 5s poll of /api/direct-call/pending; pollIncoming() (started in boot) already checks it.
-// Do not dynamically load Telegram's SDK a second time. The SDK in <head> is
-// deferred so it cannot block the HTML/UI from rendering. Start the app after
-// DOM parsing, and never keep the loading cover visible just because the SDK
-// or network is slow.
 (function startVynora(){
   const start=()=>{
     if(window.__vynoraBootStarted)return;
@@ -588,25 +544,6 @@ async function checkDirectForCall(){if(!me)return;try{const d=await api('/api/di
     const loader=document.getElementById('bootLoading');
     if(loader) loader.classList.add('hidden');
   },1200);
-})();
-
-// FIX: block double-tap / double-submit while a request for the same action is still running.
-(function installDoubleSubmitGuards(){
-  const busy=new Set();
-  ['withdraw','submitDemo','bookingAction','joinBooking','submitHostApply','savePhoto',
-   'saveHostUpi','saveHostUpiFromPrompt','toggleHostOnline','saveFilter','sendAnnouncement',
-   'saveBanner','startAdminDirectCall','endCurrentCall'].forEach(name=>{
-    const orig=window[name];
-    if(typeof orig!=='function')return;
-    window[name]=function(...args){
-      let key;try{key=name+':'+JSON.stringify(args)}catch(e){key=name}
-      if(busy.has(key))return Promise.resolve();
-      busy.add(key);
-      let r;
-      try{r=orig.apply(this,args)}catch(e){busy.delete(key);throw e}
-      return Promise.resolve(r).finally(()=>busy.delete(key));
-    };
-  });
 })();
 </script>
 </body>
