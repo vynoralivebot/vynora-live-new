@@ -489,3 +489,53 @@ def agora_token(channelName: str, uid: int, role: str):
 @app.post("/api/telegram/webhook")
 async def telegram_webhook(request: Request):
     return {"ok": True}
+@app.post("/api/telegram/webhook")
+async def telegram_webhook(request: Request):
+    try:
+        update = await request.json()
+        log.info(f"Webhook received: {update}") # यह लॉग्स में दिखेगा
+        
+        if "message" in update and "text" in update["message"]:
+            text = update["message"]["text"]
+            chat_id = update["message"]["chat"]["id"]
+            user_id = update["message"]["from"]["id"]
+            
+            if text.startswith("/start"):
+                log.info(f"Start command received from {user_id}. Sending reply...")
+                app_url = web_app_url(user_id)
+                
+                text_msg = (
+                    "💙 <b>VYNORA LIVE — PRIVATE 1-to-1 VIDEO CALL</b>\n\n"
+                    "🎁 <b>FIRST-TIME USER? GET A FREE DEMO!</b>\n"
+                    "Vynora Live पर पहली बार जॉइन करने वाले यूजर्स को 1 Free Demo Call मिलेगा।\n\n"
+                    "🔥 <b>Paid Call Plans</b> 🪙\n"
+                    "1 Minute — ₹50\n2 Minutes — ₹150\n5 Minutes — ₹300\n10 Minutes — ₹600\n30 Minutes — ₹1,500\n\n"
+                    "👑 Available Hosts\n"
+                    "🔒 Private 1-to-1 Video Call\n"
+                    "📹 Camera + Mic\n\n"
+                    "👇 नीचे दिए बटन से ऐप खोलें:"
+                )
+                
+                payload = {
+                    "chat_id": chat_id,
+                    "text": text_msg,
+                    "parse_mode": "HTML",
+                    "reply_markup": {
+                        "inline_keyboard": [[
+                            {"text": "🚀 Open Vynora Live App", "web_app": {"url": app_url}}
+                        ]]
+                    }
+                }
+                
+                # Telegram API को कॉल करें
+                r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=10)
+                
+                if not r.ok:
+                    log.error(f"Telegram API Error: {r.text}") # अगर टोकन गलत हुआ तो यहाँ एरर दिखेगा
+                else:
+                    log.info("Reply sent successfully!")
+                    
+        return {"ok": True}
+    except Exception as e:
+        log.error(f"Webhook CRASHED: {e}")
+        return {"ok": True}
