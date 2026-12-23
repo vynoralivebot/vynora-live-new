@@ -393,52 +393,6 @@ def bookings(user_id: int, role: str = "user"):
     q = {"user_id": uid(user_id)} if role == "user" else {"$or": [{"user_id": uid(user_id)}, {"host_id": uid(user_id)}]}
     return [clean_json(b) for b in col("bookings").find(q).sort("created_at", -1).limit(50)]
 
-@app.post("/api/book-slot")
-def book_slot(data: BookingModel):
-    require_user(data.user_id); h=host_or_404(data.host_id)
-    plan=next((p for p in get_booking_plans() if p["minutes"]==int(data.minutes)),None)
-    if not plan: raise HTTPException(400,"Invalid duration")
-    
-    if int(user_doc(data.user_id).get("tokens",0)) < plan["tokens"]: raise HTTPException(400,"Insufficient tokens")
-    
-    reserved = col("users").update_one({"user_id":uid(data.user_id),"tokens":{"$gte":plan["tokens"]}}, {"$inc":{"tokens":-plan["tokens"]}})
-    if reserved.modified_count != 1: raise HTTPException(400,"Insufficient tokens")
-    
-    bid=str(uuid.uuid4()); now=now_ts()
-    doc={"booking_id":bid,"user_id":uid(data.user_id),"host_id":uid(data.host_id),"minutes":plan["minutes"],"tokens":plan["tokens"],"status":"pending","requested_start":data.requested_start,"created_at":now}
-    col("bookings").insert_one(doc)
-    
-    def _notify():
-        notify_user(data.user_id, f"✅ Booking submitted. Coins deducted: {plan['tokens']}")
-        notify_user(data.host_id, f"📅 New Booking! User: {data.user_id}")
-        notify_request(f"📅 <b>NEW BOOKING</b>\nUser: {data.user_id}\nHost: {data.host_id}\nCoins: {plan['tokens']}", [[{"text":"✅ Accept","callback_data":f"accept_booking:{bid}"}]])
-        notify_full(f"📅 BOOKING LOG: {bid}")
-    threading.Thread(target=_notify).start()
-    
-    return {"status":"success","booking_id":bid}
-
-@app.post("/api/booking/action")
-def booking_action(data: BookingAction):
-    b = col("bookings").find_one({"booking_id": data.booking_id})
-    if not b: raise HTTPException(404, "Not found")
-    
-    status = "accepted" if data.action == "accept" else "rejected"
-    col("bookings").update_one({"booking_id": data.booking_id}, {"$set": {"status": status}})
-    
-    if status == "rejected":
-        col("users").update_one({"user_id": b["user_id"]}, {"$inc": {"tokens": b["tokens"]}})
-        notify_user(b["user_id"], f"❌ Booking rejected by Host. {b['tokens']} Coins refunded.")
-    else:
-        notify_user(b["user_id"], f"✅ Booking Accepted by Host!")
-        
-    return {"status": "success"}
-
-@app.post("/api/booking/schedule")
-def booking_schedule(data: BookingAction):
-    col("bookings").update_one({"booking_id": data.booking_id}, {"$set": {"status": "scheduled", "scheduled_start": data.scheduled_start, "scheduled_end": data.scheduled_start + 3600}})
-    notify_user(col("bookings").find_one({"booking_id": data.booking_id})["user_id"], "📅 Call Scheduled!")
-    return {"status": "success"}
-
 @app.get("/api/upi-qr")
 def upi_qr(amount: int = 0):
     if not qrcode: raise HTTPException(500, "qrcode not installed")
@@ -448,91 +402,11 @@ def upi_qr(amount: int = 0):
     img = qrcode.make(uri); buf = io.BytesIO(); img.save(buf, format="PNG")
     return Response(content=buf.getvalue(), media_type="image/png")
 
-@app.post("/api/recharge/submit")
-async def recharge_submit(user_id: int = Form(...), rupees: int = Form(...), tokens: int = Form(...), utr: str = Form(...), screenshot: UploadFile = File(None)):
-    require_user(user_id)
-    rid = str(uuid.uuid4())
-    col("recharges").insert_one({"recharge_id": rid, "user_id": user_id, "rupees": rupees, "tokens": tokens, "utr": utr, "status": "pending", "created_at": now_ts()})
-    notify_request(f"💳 <b>RECHARGE REQ</b>\nUser: {user_id}\nAmt: ₹{rupees}\nUTR: {utr}", [[{"text":"✅ Approve","callback_data":f"approve_recharge:{rid}"}]])
-    return {"status": "success"}
-
-@app.post("/api/withdraw")
-def withdraw(user_id: int, amount: float):
-    require_user(user_id)
-    col("withdrawals").insert_one({"user_id": user_id, "amount": amount, "status": "pending", "created_at": now_ts()})
-    notify_request(f"💸 <b>WITHDRAW REQ</b>\nUser: {user_id}\nAmt: ₹{amount}")
-    return {"status": "success"}
-
-# Dummy placeholders for remaining APIs to prevent front-end crash
-@app.post("/api/host/online")
-def host_online(user_id: int):
-    col("hosts").update_one({"user_id": uid(user_id)}, {"$set": {"online": True}})
-    return {"status": "success"}
-
-@app.post("/api/host/offline")
-def host_offline(user_id: int):
-    col("hosts").update_one({"user_id": uid(user_id)}, {"$set": {"online": False}})
-    return {"status": "success"}
-
 @app.get("/api/live/active")
 def live_active(): return []
 
 @app.post("/api/live/start")
 def live_start(data: LiveStartModel): return {"status": "success", "stream": {"stream_id": "dummy", "channel": "dummy"}}
 
-@app.get("/api/agora-token")
-def agora_token(channelName: str, uid: int, role: str):
-    if not AGORA_APP_ID or not RtcTokenBuilder: raise HTTPException(500, "Agora not configured")
-    token = RtcTokenBuilder.buildTokenWithUid(AGORA_APP_ID, AGORA_APP_CERTIFICATE, channelName, agora_uid(uid), 1, now_ts()+3600)
-    return {"appId": AGORA_APP_ID, "channel": channelName, "token": token, "uid": agora_uid(uid)}
-
-@app.post("/api/telegram/webhook")
-async def telegram_webhook(request: Request):
-    try:
-        update = await request.json()
-        log.info(f"Webhook received: {update}") # यह लॉग्स में दिखेगा
-        
-        if "message" in update and "text" in update["message"]:
-            text = update["message"]["text"]
-            chat_id = update["message"]["chat"]["id"]
-            user_id = update["message"]["from"]["id"]
-            
-            if text.startswith("/start"):
-                log.info(f"Start command received from {user_id}. Sending reply...")
-                app_url = web_app_url(user_id)
-                
-                text_msg = (
-                    "💙 <b>VYNORA LIVE — PRIVATE 1-to-1 VIDEO CALL</b>\n\n"
-                    "🎁 <b>FIRST-TIME USER? GET A FREE DEMO!</b>\n"
-                    "Vynora Live पर पहली बार जॉइन करने वाले यूजर्स को 1 Free Demo Call मिलेगा।\n\n"
-                    "🔥 <b>Paid Call Plans</b> 🪙\n"
-                    "1 Minute — ₹50\n2 Minutes — ₹150\n5 Minutes — ₹300\n10 Minutes — ₹600\n30 Minutes — ₹1,500\n\n"
-                    "👑 Available Hosts\n"
-                    "🔒 Private 1-to-1 Video Call\n"
-                    "📹 Camera + Mic\n\n"
-                    "👇 नीचे दिए बटन से ऐप खोलें:"
-                )
-                
-                payload = {
-                    "chat_id": chat_id,
-                    "text": text_msg,
-                    "parse_mode": "HTML",
-                    "reply_markup": {
-                        "inline_keyboard": [[
-                            {"text": "🚀 Open Vynora Live App", "web_app": {"url": app_url}}
-                        ]]
-                    }
-                }
-                
-                # Telegram API को कॉल करें
-                r = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=10)
-                
-                if not r.ok:
-                    log.error(f"Telegram API Error: {r.text}") # अगर टोकन गलत हुआ तो यहाँ एरर दिखेगा
-                else:
-                    log.info("Reply sent successfully!")
-                    
-        return {"ok": True}
-    except Exception as e:
-        log.error(f"Webhook CRASHED: {e}")
-        return {"ok": True}
+import calls
+calls.register(globals())
