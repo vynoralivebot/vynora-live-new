@@ -488,9 +488,6 @@ def agora_token(channelName: str, uid: int, role: str):
 
 @app.post("/api/telegram/webhook")
 async def telegram_webhook(request: Request):
-    return {"ok": True}
-@app.post("/api/telegram/webhook")
-async def telegram_webhook(request: Request):
     try:
         update = await request.json()
         log.info(f"Webhook received: {update}") # यह लॉग्स में दिखेगा
